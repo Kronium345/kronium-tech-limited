@@ -7,6 +7,7 @@ import Services from './components/Services';
 import Banner from './components/Banner/Banner';
 import SimpleBanner from './components/simpleBanner/SimpleBanner';
 import Blogs from './components/blogs/Blogs';
+import CompanyInfo from './components/CompanyInfo';
 import Footer from './components/footer/Footer';
 const App = () => {
   return (
@@ -20,6 +21,7 @@ const App = () => {
       <Banner reverse={true} />
       <SimpleBanner />
       <Blogs />
+      <CompanyInfo />
       <Footer />
     </>
   );

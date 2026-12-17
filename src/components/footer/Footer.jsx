@@ -1,7 +1,8 @@
 import React from 'react';
-import { FaLocationArrow, FaPhone } from 'react-icons/fa6';
+import { FaEnvelope, FaLocationArrow, FaPhone } from 'react-icons/fa6';
 import { FaFacebookF, FaInstagram, FaLinkedinIn } from 'react-icons/fa';
 import FooterLinks from './FooterLinks';
+import { COMPANY } from '../../companyInfo';
 
 const Footer = () => {
   const importantLinks = [
@@ -18,8 +19,8 @@ const Footer = () => {
       link: '/#services',
     },
     {
-      name: 'Login',
-      link: '/login',
+      name: 'Company information',
+      link: '/#company',
     },
   ];
 
@@ -77,12 +78,18 @@ const Footer = () => {
               partner in web and mobile development.
             </p>
             <div className="flex items-center gap-3 mb-3">
-              <FaLocationArrow className="text-primary" />
-              <p>London, United Kingdom</p>
+              <FaLocationArrow className="text-primary shrink-0" />
+              <p>{COMPANY.registeredOffice}</p>
             </div>
+            {COMPANY.email && (
+              <div className="flex items-center gap-3 mb-3">
+                <FaEnvelope className="text-primary shrink-0" />
+                <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
+              </div>
+            )}
             <div className="flex items-center gap-3">
-              <FaPhone className="text-primary" />
-              <p>+447931717799</p>
+              <FaPhone className="text-primary shrink-0" />
+              <a href={`tel:${COMPANY.phone}`}>{COMPANY.phone}</a>
             </div>
           </div>
 
@@ -150,7 +157,14 @@ const Footer = () => {
 
         {/* Footer Copyright Section */}
         <div className="border-t border-gray-300/50 py-6 text-center">
-          <p>Copyright © 2025. All rights reserved.</p>
+          <p>
+            © {new Date().getFullYear()} {COMPANY.name}. All rights reserved.
+          </p>
+          <p className="mt-2 text-sm text-gray-300">
+            {COMPANY.name} is a company registered in {COMPANY.registeredIn},
+            company number {COMPANY.companyNumber}. Registered office:{' '}
+            {COMPANY.registeredOffice}.
+          </p>
         </div>
       </div>
     </footer>
